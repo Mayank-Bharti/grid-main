@@ -1,0 +1,5 @@
+1. Install dependencies like ultralytics
+2. Load pretrained yolov8 model
+3. Load Image
+4. Run YOLO detection with a lower confidence threshold
+5. Print detected objects and Draw bounding boxes for all objects and display the image with detections.

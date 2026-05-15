@@ -1,0 +1,23 @@
+1. First of all install all dependency like torch vision , torch
+2. data set path
+3. Image net normalization: Resize images to match EfficientNetV2 input size
+4. Load full dataset and split into 80% train and 20% test and set seed for reproducibility
+5. load train and test data set
+6. Load pretrained efficient net EfficientNetV2
+7. Modify the final layer to match the number of classes using linear classifier
+8. Use crossentropy for multi class classification
+9. Use Adam optimizer SGD with learning rate of 0.001 for backpropagation and updation of weights
+10. Finetune or pre trained efficient net v2 using training function in code in our custom dataset to solve specific task(Fine-tuning is the process of adapting a pre-trained model by training it further on a custom dataset to solve a specific task.)
+Calculate total loss and accuracy(
+            # Statistics
+            running_loss += loss.item() * inputs.size(0)
+            running_corrects += torch.sum(preds == labels.data)
+
+            # Calculate epoch loss and accuracy
+            epoch_loss = running_loss / len(data_loader.dataset)
+            epoch_acc = running_corrects.double() / len(data_loader.dataset))
+
+11. Load the model
+
+12. Define loss function CrossEntropyLoss() and calculate avg loss and accuracy: avg_loss = test_loss / total; accuracy = correct / total * 100
+13. Now load and preprocess image for prediction of freshness.
