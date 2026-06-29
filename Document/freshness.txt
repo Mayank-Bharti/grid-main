@@ -21,3 +21,48 @@ Calculate total loss and accuracy(
 
 12. Define loss function CrossEntropyLoss() and calculate avg loss and accuracy: avg_loss = test_loss / total; accuracy = correct / total * 100
 13. Now load and preprocess image for prediction of freshness.
+
+PROJECT ANALYSIS:
+
+1. Freshness Concept- CV Classification: Computer Vision is a branch of AI that enables computers to understand and process visual data such as images and videos. My project is a computer vision-based image classification system because it predicts freshness levels from fruit and vegetable images using deep learning.
+
+a. I used supervised learning because I used input image as labelled data like apple(1-5) means apple completed 1-5 days, expired, banana(5-10), etc..here output is known so we just train the model with known output and the model learns the mapping between input images and their corresponding freshness classes during training and it predicts results based on this on test dataset. And in unsupervised learning input image is not labelled and output is not known , model is trained to discover hidden patterns and clusters automatically...in case of anomaly detection it works. My task is image classification with labelled data.
+
+My task is an image classification problem, where the model predicts the freshness category of a fruit or vegetable image based on learned visual patterns such as color, texture, wrinkles, and spoilage marks. In my project, The model treats "Freshness" as a Shelf-Life Prediction problem. Instead of just saying "Good" or "Bad," it categorizes items into time-windows (e.g., Apple 1-5 days vs Apple 10-14 days).
+
+During training, the model compares predicted outputs with actual labels, calculates loss, and updates weights using backpropagation and gradient descent. After training, the model is evaluated on a test dataset to measure prediction accuracy.
+
+In contrast, Unsupervised Learning works with unlabeled data where outputs are not known beforehand. The model automatically discovers hidden patterns, similarities, or clusters in the data. It is commonly used in tasks like clustering, anomaly detection, and pattern discovery.
+
+b. Why Pytorch, why not any other framework?
+    Ans: I chose PyTorch over TensorFlow because PyTorch is more flexible, beginner-friendly, and widely used in deep learning research and computer vision projects. My project involved transfer learning using EfficientNet, image preprocessing, and custom training loops, which are very convenient in PyTorch using torchvision and autograd support.
+
+PyTorch uses dynamic computation graphs, which makes debugging and experimentation easier during model training. Its syntax is also very similar to normal Python code, so implementing and modifying neural networks becomes simpler.
+
+Another reason is that PyTorch provides strong GPU acceleration and an easy workflow for loading datasets, applying augmentations, and training CNN models efficiently.
+
+TensorFlow is also powerful and commonly used in production deployment, but for my project requirements like experimentation, faster prototyping, and simpler debugging, PyTorch was more suitable.
+
+c. Tranfer Learning means taking a model already trained on huge dataset and  reusing its learned knowledge for a new but related task.
+There are two types to reuse its learned knowledge:
+1. Feature Extraction: In this approach, we freeze the weights of the pre-trained model and only train last classifier layer only when dataset is small. Used when task is similar to original dataset.
+2. Fine Tuning: In this approach, we unfreeze the weights of the pre-trained model and Train some/all layers again on our dataset. Used when task is different from original dataset and needs high accuracy.
+
+In my case:
+My task is different from original dataset and needs high accuracy so I used fine-tuning.
+
+e.g. Image net here- efficient net is already trained on image net, and using its learned features like edge detection, texture, and pattern recognition for a new similar task- here we fine-tuned it for shelf life freshness classification.
+
+d. Why Transfer Learning Was Introduced?
+   Ans: Training deep neural networks from scratch is difficult because:
+            1. Requires millions of images
+            2. Needs huge GPU computation
+            3. Takes many days or weeks
+            4. Risk of overfitting on small datasets
+            5. Requires massive training cost
+        Researchers realized: If a model already learned general image features from millions of images, why not reuse that knowledge? This idea became Transfer Learning.
+
+        e.g. If a person knows about shapes, color, textures, edges, patterns,etc then teaching freshness is easy for him. Similarly, A pre-trained CNN already knows: edges, curves, textures, object structures, visual patterns
+        So instead of learning vision from zero, it only learns my specific freshness classes. This method saves time, reduces computational cost, and improves accuracy.
+
+e. Image Pre-processing & Augmentation:
